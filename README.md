@@ -30,7 +30,7 @@ A responsive website for KHELOTSAV, our annual college sports fest, where batche
 ## Project Structure
 
 ```
-├── khelotsav_annual_sports_fest.html   # Page content and JavaScript
+├── index.html   # Page content and JavaScript
 ├── style.css                           # Styling and animations
 └── README.md
 ```

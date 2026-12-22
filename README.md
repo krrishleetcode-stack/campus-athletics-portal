@@ -47,5 +47,5 @@ No installation or build step is needed. An internet connection is required to l
 
 - This is a front-end-only project, so registrations are not saved.
 - The QR code holds the pass details, but passes cannot be verified as genuine.
-- Pass IDs are random four-digit numbers and may repeat.
+- Pass IDs are long random codes, so repeats are extremely unlikely, but they are not checked against a database.
 - Leaderboard scores are updated by editing the HTML.

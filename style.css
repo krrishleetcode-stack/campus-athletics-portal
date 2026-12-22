@@ -1,35 +1,41 @@
-    /* ==========================================================================
+/* ==========================================================================
        1. COLLEGIATE EDITORIAL DESIGN TOKENS (:root)
        ========================================================================== */
     :root {
-      --color-bg: #F6F5F1;
-      --color-surface: #ECEAE2;
-      --color-text: #1F2421;
-      --color-text-muted: #58605C;
-      --color-primary: #1B365D;
-      --color-primary-hover: #132642;
-      --color-accent: #B84A2D;
+      --color-bg: #F6F5F1;           /* crisp campus chalk */
+      --color-surface: #ECEAE2;      /* warm parchment */
+      --color-text: #1F2421;         /* deep ink charcoal */
+      --color-text-muted: #58605C;   /* muted slate */
+      --color-primary: #1B365D;      /* collegiate navy */
+      --color-primary-hover: #132642;/* deep midnight navy */
+      --color-accent: #B84A2D;       /* track rust / terracotta */
       --color-accent-hover: #993C23;
-      --color-sage: #3B6B54;
-      --color-border: #D4D1C7;
+      --color-sage: #3B6B54;         /* campus sage / turf */
+      --color-border: #D4D1C7;       /* warm stone */
 
       /* Muted Natural Medal Tokens */
       --color-gold: #C49A3A;
       --color-silver: #8E9599;
       --color-bronze: #9A6340;
 
-      /* Derived Editorial Helpers */
+      /* Derived Editorial Helpers (no pure black/white) */
       --color-on-dark: var(--color-bg);
+      --color-track-surface: #B35941;
+      --color-track-edge: #9A4832;
+      --color-turf-light: #4A7A62;
+      --color-turf-dark: #3B6B54;
+      --color-sky-top: #E6E9EC;
+      --color-sky-mid: #F0EFEA;
       --color-primary-soft: rgba(27, 54, 93, 0.08);
-      --color-accent-soft: rgba(184, 74, 45, 0.1);
-      --color-sage-soft: rgba(59, 107, 84, 0.1);
-      --color-shadow: rgba(31, 36, 33, 0.06);
-      --color-shadow-md: rgba(31, 36, 33, 0.12);
-      --color-overlay: rgba(31, 36, 33, 0.56);
+      --color-accent-soft: rgba(184, 74, 45, 0.10);
+      --color-sage-soft: rgba(59, 107, 84, 0.11);
+      --color-shadow: rgba(31, 36, 33, 0.08);
+      --color-shadow-md: rgba(31, 36, 33, 0.16);
+      --color-overlay: rgba(31, 36, 33, 0.58);
       --color-focus-ring: rgba(27, 54, 93, 0.28);
-      --color-nav-bg: rgba(246, 245, 241, 0.96);
-      --color-watermark: rgba(31, 36, 33, 0.055);
-      --color-dot: rgba(31, 36, 33, 0.032);
+      --color-nav-bg: rgba(246, 245, 241, 0.92);
+      --color-watermark: rgba(27, 54, 93, 0.06);
+      --color-lane-rule: rgba(212, 209, 199, 0.72);
 
       /* Typography */
       --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
@@ -37,8 +43,8 @@
       --font-body: 'Space Grotesk', system-ui, sans-serif;
 
       /* Layout */
-      --container-max: 1200px;
-      --nav-height: 76px;
+      --container-max: 1120px;
+      --nav-height: 74px;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -56,20 +62,33 @@
     }
 
     html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
       background-color: var(--color-bg);
+      color: var(--color-text);
+      overflow-x: hidden;
     }
 
     body {
       font-family: var(--font-body);
       color: var(--color-text);
       background-color: var(--color-bg);
-      line-height: 1.6;
+      line-height: 1.55;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      background-image: radial-gradient(var(--color-dot) 1px, transparent 1px);
-      background-size: 26px 26px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Subtle Cotton / Newsprint Paper Grain Overlay (~2.5% opacity) */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
     }
 
     a {
@@ -98,91 +117,18 @@
       box-shadow: 0 0 0 4px var(--color-focus-ring);
     }
 
-    button:disabled,
-    input:disabled,
-    select:disabled {
-      background: var(--color-border);
-      color: var(--color-text-muted);
-      border-color: var(--color-border);
-      opacity: 0.7;
-      cursor: not-allowed;
-      box-shadow: none;
-      transform: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: 24px;
-    }
-
-    .section {
-      padding-block: 88px;
-    }
-
-    .section-head {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 44px;
-      gap: 12px;
-    }
-
-    .section-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--color-border);
-      background: var(--color-surface);
-      color: var(--color-primary);
-      font-family: var(--font-sub);
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.2vw, 4.2rem);
-      line-height: 0.98;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--color-text);
-    }
-
-    .section-title .accent {
-      color: var(--color-accent);
-    }
-
-    .section-title .primary {
-      color: var(--color-primary);
-    }
-
-    .section-title .sage {
-      color: var(--color-sage);
-    }
-
-    .section-desc {
-      max-width: 600px;
-      color: var(--color-text-muted);
-      font-size: 0.98rem;
-    }
-
-    /* Buttons */
+    /* ==========================================================================
+       3. SHARED UI PRIMITIVES (BUTTONS, HEADINGS)
+       ========================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: var(--radius-pill);
       font-family: var(--font-sub);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -201,10 +147,6 @@
       background: var(--color-primary-hover);
       border-color: var(--color-primary-hover);
       transform: translateY(-1px);
-    }
-
-    .btn-primary:active {
-      transform: translateY(0);
     }
 
     .btn-accent {
@@ -235,55 +177,93 @@
 
     .btn-sm {
       padding: 9px 18px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 24px;
+      gap: 8px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      background: var(--color-bg);
+      color: var(--color-primary);
+      font-family: var(--font-sub);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      line-height: 0.96;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--color-text);
+    }
+
+    .section-title .accent { color: var(--color-accent); }
+    .section-title .primary { color: var(--color-primary); }
+    .section-title .sage { color: var(--color-sage); }
+
+    .section-desc {
+      max-width: 580px;
+      color: var(--color-text-muted);
+      font-size: 0.92rem;
     }
 
     /* ==========================================================================
-       3. SPLIT CENTERED NAVIGATION
+       4. SPLIT CENTERED NAVBAR (FIXED TOP)
        ========================================================================== */
     .navbar-wrap {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      z-index: 1000;
+      z-index: 2000;
       height: var(--nav-height);
       background: var(--color-nav-bg);
       border-bottom: 1px solid var(--color-border);
-      backdrop-filter: blur(8px);
-      transition: box-shadow 0.2s ease;
-    }
-
-    .navbar-wrap.scrolled {
-      box-shadow: 0 3px 12px var(--color-shadow);
+      backdrop-filter: blur(10px);
     }
 
     .navbar {
+      width: 100%;
+      max-width: 1240px;
       height: 100%;
+      margin-inline: auto;
+      padding-inline: 24px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
 
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 26px;
+      gap: 24px;
       list-style: none;
     }
 
-    .nav-group--left {
-      justify-content: flex-start;
-    }
-
-    .nav-group--right {
-      justify-content: flex-end;
-    }
+    .nav-group--left { justify-content: flex-start; }
+    .nav-group--right { justify-content: flex-end; }
 
     .nav-link {
       font-family: var(--font-sub);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -323,7 +303,7 @@
 
     .brand-wordmark {
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       letter-spacing: 0.08em;
       color: var(--color-primary);
       line-height: 1;
@@ -357,7 +337,7 @@
     .mobile-drawer {
       position: fixed;
       inset: var(--nav-height) 0 0 0;
-      z-index: 999;
+      z-index: 1990;
       background: var(--color-bg);
       border-top: 1px solid var(--color-border);
       display: flex;
@@ -376,7 +356,7 @@
 
     .mobile-drawer a {
       font-family: var(--font-display);
-      font-size: 2.2rem;
+      font-size: 2.1rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--color-text);
@@ -387,39 +367,296 @@
     }
 
     /* ==========================================================================
-       4. HERO SECTION
+       5. 3D SCROLL-TO-WALK STAGE & SKY HORIZON
        ========================================================================== */
-    .hero {
-      position: relative;
-      min-height: 88vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: calc(var(--nav-height) + 60px) 24px 72px;
-      overflow: hidden;
+    /* Native scroll spacer driving the 3D Z-axis walk */
+    #scroll-spacer {
+      height: 720vh;
+      width: 100%;
+      pointer-events: none;
     }
 
-    .hero-backdrop {
+    /* Fixed full-viewport 3D stage */
+    #stage {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      perspective: 950px;
+      perspective-origin: 50% 48%;
+      background: linear-gradient(
+        180deg,
+        var(--color-sky-top) 0%,
+        var(--color-sky-mid) 36%,
+        var(--color-bg) 52%,
+        var(--color-surface) 100%
+      );
+      cursor: grab;
+    }
+
+    #stage.is-dragging {
+      cursor: grabbing;
+      user-select: none;
+    }
+
+    /* Soft distant horizon haze band */
+    .horizon-haze {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 38%;
+      height: 22%;
+      pointer-events: none;
+      z-index: 0;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(246, 245, 241, 0.85) 55%,
+        rgba(246, 245, 241, 0.96) 100%
+      );
+    }
+
+    /* Camera rig (handles drag-to-look, mouse tilt, and walking head-bob) */
+    #camera {
       position: absolute;
       inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* World container (handles forward/backward Z translation) */
+    #world {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       6. 3D ATHLETICS TRACK, GANTRY ARCHES & SIDE BOLLARDS
+       ========================================================================== */
+    /* Ground plane: bottom anchored near camera, rotated +90deg around X so top stretches into -Z */
+    .track-floor {
+      position: absolute;
+      left: 50%;
+      bottom: calc(50% - 260px);
+      width: 3000px;
+      height: 9800px;
+      margin-left: -1500px;
+      transform-origin: 50% 100%;
+      transform: translateZ(1000px) rotateX(90deg);
+      transform-style: preserve-3d;
       pointer-events: none;
+      /* Campus sage mowed turf stripes on flanks */
+      background-color: var(--color-turf-dark);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        rgba(246, 245, 241, 0.045) 0px,
+        rgba(246, 245, 241, 0.045) 140px,
+        transparent 140px,
+        transparent 280px
+      );
+    }
+
+    /* Central terracotta running track strip with chalk lane lines */
+    .track-lanes {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1080px;
+      margin-left: -540px;
+      background-color: var(--color-track-surface);
+      border-left: 14px solid var(--color-bg);
+      border-right: 14px solid var(--color-bg);
+      box-shadow:
+        inset 18px 0 0 var(--color-track-edge),
+        inset -18px 0 0 var(--color-track-edge);
+      background-image:
+        repeating-linear-gradient(
+          to right,
+          transparent 0px,
+          transparent 171px,
+          rgba(246, 245, 241, 0.82) 171px,
+          rgba(246, 245, 241, 0.82) 175px
+        );
+    }
+
+    /* Painted chalk distance markers along the track */
+    .track-marker {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: rgba(246, 245, 241, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 0;
+    }
+
+    .track-marker span {
+      position: absolute;
+      top: -115px;
+      font-family: var(--font-display);
+      font-size: 96px;
+      letter-spacing: 0.14em;
+      color: rgba(246, 245, 241, 0.62);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    /* Overhead 3D Gantry Arches between stations */
+    .gantry-arch {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1220px;
+      height: 540px;
+      margin-left: -610px;
+      margin-top: -280px;
+      pointer-events: none;
+      transform-style: preserve-3d;
+    }
+
+    .gantry-pillar {
+      position: absolute;
+      bottom: 0;
+      width: 24px;
+      height: 520px;
+      background: var(--color-primary);
+      border: 2px solid var(--color-primary-hover);
+      box-shadow: inset 4px 0 0 rgba(246, 245, 241, 0.15);
+    }
+
+    .gantry-pillar--left { left: 0; }
+    .gantry-pillar--right { right: 0; }
+
+    .gantry-beam {
+      position: absolute;
+      top: 0;
+      left: -14px;
+      right: -14px;
+      height: 52px;
+      background: var(--color-primary);
+      border-top: 4px solid var(--color-accent);
+      border-bottom: 4px solid var(--color-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-bg);
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 24px rgba(31, 36, 33, 0.18);
+    }
+
+    /* Collegiate pennant bunting flags */
+    .bunting-row {
+      position: absolute;
+      top: 52px;
+      left: 30px;
+      right: 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .pennant {
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-top: 34px solid var(--color-accent);
+    }
+
+    .pennant:nth-child(even) {
+      border-top-color: var(--color-primary);
+    }
+
+    .pennant:nth-child(3n) {
+      border-top-color: var(--color-bg);
+    }
+
+    /* Side distance bollards rushing past */
+    .side-bollard {
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 110px;
+      margin-top: 150px;
+      background: var(--color-surface);
+      border: 2px solid var(--color-border);
+      border-top: 18px solid var(--color-accent);
+      pointer-events: none;
+    }
+
+    .side-bollard--left {
+      left: 50%;
+      margin-left: -600px;
+    }
+
+    .side-bollard--right {
+      left: 50%;
+      margin-left: 582px;
+    }
+
+    /* ==========================================================================
+       7. 6 INTERACTIVE 3D STATIONS
+       ========================================================================== */
+    .station {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(1060px, 90vw);
+      transform-style: preserve-3d;
+      /* Centered around 50% 50% + Z offset set via JS */
+      transform: translate3d(-50%, -50%, 0);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      padding-top: 32px;
+    }
+
+    .station.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Station Editorial Panel Wrapper */
+    .station-panel {
+      background: rgba(246, 245, 241, 0.94);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 34px 36px;
+      box-shadow: 0 18px 42px var(--color-shadow-md);
+      backdrop-filter: blur(6px);
+    }
+
+    /* --- Station 1: Starting Gate (Hero) --- */
+    .hero-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 36px 28px;
     }
 
     .hero-sunburst {
-      width: min(920px, 140vw);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(680px, 95vw);
       height: auto;
-      opacity: 0.5;
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .hero-content {
+    .hero-inner {
       position: relative;
-      z-index: 2;
-      max-width: 920px;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -429,17 +666,17 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 18px;
+      padding: 6px 18px;
       border-radius: var(--radius-pill);
       background: var(--color-surface);
       border: 1px solid var(--color-border);
       font-family: var(--font-sub);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--color-primary);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .batch-pill-dot {
@@ -451,36 +688,36 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(4.2rem, 15vw, 11.2rem);
+      font-size: clamp(4.2rem, 13vw, 9.5rem);
       line-height: 0.88;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--color-primary);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .hero-subtitle {
-      max-width: 600px;
+      max-width: 580px;
       color: var(--color-text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 24px;
+      font-size: 1rem;
+      margin-bottom: 20px;
     }
 
     .status-bar {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 22px;
+      padding: 9px 20px;
       border-radius: var(--radius-sm);
       background: var(--color-surface);
       border: 1px solid var(--color-accent);
       color: var(--color-text);
       font-family: var(--font-sub);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 34px;
+      margin-bottom: 26px;
     }
 
     .status-bar-dot {
@@ -495,60 +732,39 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    /* ==========================================================================
-       5. DUAL-LAYER ANGLED KINETIC MARQUEE
-       ========================================================================== */
-    .marquee-stage {
-      position: relative;
-      padding-block: 34px;
+    /* --- Station 2: Overview Pavilion --- */
+    .marquee-box {
       overflow: hidden;
+      border-radius: var(--radius-sm);
+      margin-bottom: 26px;
+      border: 1px solid var(--color-border);
+      transform: rotate(-1deg);
     }
 
     .marquee-band {
-      width: 112%;
-      margin-left: -6%;
-      overflow: hidden;
-      padding-block: 12px;
-      display: flex;
-      border-top: 1px solid var(--color-border);
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .marquee-band--front {
       background: var(--color-primary);
       color: var(--color-on-dark);
-      transform: rotate(-1.6deg);
-      position: relative;
-      z-index: 2;
-    }
-
-    .marquee-band--back {
-      background: var(--color-accent);
-      color: var(--color-on-dark);
-      transform: rotate(1.4deg);
-      margin-top: -18px;
+      padding-block: 10px;
+      display: flex;
+      overflow: hidden;
     }
 
     .marquee-track {
       display: flex;
       white-space: nowrap;
       will-change: transform;
-      animation: marqueeScroll 28s linear infinite;
-    }
-
-    .marquee-band--back .marquee-track {
-      animation: marqueeReverse 34s linear infinite;
+      animation: marqueeScroll 24s linear infinite;
     }
 
     .marquee-item {
       font-family: var(--font-display);
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding-inline: 18px;
+      padding-inline: 16px;
     }
 
     @keyframes marqueeScroll {
@@ -556,22 +772,10 @@
       100% { transform: translateX(-50%); }
     }
 
-    @keyframes marqueeReverse {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(0); }
-    }
-
-    /* ==========================================================================
-       6. STATS STRIP
-       ========================================================================== */
-    .stats-strip {
-      padding-block: 56px 16px;
-    }
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     .stat-card {
@@ -579,14 +783,14 @@
       border: 1px solid var(--color-border);
       border-top: 3px solid var(--stat-accent, var(--color-primary));
       border-radius: var(--radius-md);
-      padding: 26px 20px;
+      padding: 24px 16px;
       text-align: center;
       box-shadow: 0 2px 6px var(--color-shadow);
     }
 
     .stat-num {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 4.4vw, 3.4rem);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
       line-height: 1;
       color: var(--stat-accent, var(--color-primary));
       margin-bottom: 8px;
@@ -594,32 +798,30 @@
 
     .stat-label {
       font-family: var(--font-sub);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--color-text-muted);
     }
 
-    /* ==========================================================================
-       7. 17 FILTERABLE EVENTS GRID
-       ========================================================================== */
+    /* --- Station 3: Events Arena --- */
     .filter-tabs {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 36px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
     .filter-tab {
-      padding: 9px 18px;
+      padding: 7px 16px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--color-border);
       background: var(--color-surface);
       color: var(--color-text-muted);
       font-family: var(--font-sub);
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -640,7 +842,25 @@
     .events-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 14px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-border) transparent;
+    }
+
+    .events-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .events-grid::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .events-grid::-webkit-scrollbar-thumb {
+      background: var(--color-border);
+      border-radius: 999px;
     }
 
     .event-card {
@@ -650,31 +870,29 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 2px 8px var(--color-shadow);
-      transition: transform 0.22s var(--ease-out), border-color 0.2s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
     }
 
     .event-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       border-color: var(--cat-color, var(--color-primary));
-      box-shadow: 0 8px 18px var(--color-shadow-md);
     }
 
     .event-poster {
-      padding: 18px 20px;
+      padding: 12px 14px;
       background: var(--color-bg);
       border-bottom: 1px solid var(--color-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 112px;
+      min-height: 76px;
     }
 
     .event-cat-badge {
-      padding: 4px 11px;
+      padding: 3px 9px;
       border-radius: var(--radius-pill);
       font-family: var(--font-sub);
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -684,13 +902,13 @@
     }
 
     .event-svg {
-      width: 62px;
-      height: 62px;
+      width: 44px;
+      height: 44px;
       color: var(--cat-color, var(--color-primary));
     }
 
     .event-body {
-      padding: 20px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       flex: 1;
@@ -698,18 +916,18 @@
 
     .event-name {
       font-family: var(--font-display);
-      font-size: 1.7rem;
+      font-size: 1.4rem;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       line-height: 1.05;
       color: var(--color-text);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .event-desc {
-      font-size: 0.9rem;
+      font-size: 0.82rem;
       color: var(--color-text-muted);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       flex: 1;
     }
 
@@ -717,65 +935,70 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      padding-top: 10px;
       border-top: 1px solid var(--color-border);
-      gap: 12px;
+      gap: 8px;
     }
 
     .event-tag {
       font-family: var(--font-sub);
-      font-size: 0.7rem;
+      font-size: 0.64rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--color-text-muted);
     }
 
     .event-reg-btn {
-      padding: 8px 16px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
       background: var(--color-primary);
       color: var(--color-on-dark);
       font-family: var(--font-sub);
-      font-size: 0.7rem;
+      font-size: 0.64rem;
       font-weight: 800;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
     .event-reg-btn:hover {
       background: var(--color-primary-hover);
-      transform: translateY(-1px);
     }
 
-    /* ==========================================================================
-       8. SCHEDULE SECTION (YET TO BE DECIDED)
-       ========================================================================== */
+    /* --- Station 4: Schedule Board (Scorebook-Ruled) --- */
     .tbd-card {
-      max-width: 760px;
+      max-width: 720px;
       margin-inline: auto;
-      background: var(--color-surface);
+      background-color: var(--color-surface);
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 29px,
+        var(--color-lane-rule) 29px,
+        var(--color-lane-rule) 30px
+      );
+      background-position: 0 12px;
       border: 1px solid var(--color-border);
       border-top: 4px solid var(--color-accent);
       border-radius: var(--radius-lg);
-      padding: 44px 36px;
+      padding: 40px 32px;
       text-align: center;
-      box-shadow: 0 4px 14px var(--color-shadow);
+      box-shadow: 0 12px 28px var(--color-shadow);
     }
 
     .tbd-badge {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: var(--radius-pill);
       background: var(--color-accent);
       color: var(--color-on-dark);
       font-family: var(--font-sub);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .tbd-card h3 {
@@ -789,18 +1012,15 @@
 
     .tbd-card p {
       color: var(--color-text-muted);
-      font-size: 0.98rem;
-      max-width: 560px;
-      margin: 0 auto 28px;
+      font-size: 0.96rem;
+      max-width: 520px;
+      margin: 0 auto 24px;
     }
 
-    /* ==========================================================================
-       9. BATCH LEADERBOARD (2K24 / 2K25 / 2K26)
-       ========================================================================== */
+    /* --- Station 5: Championship Podium (Leaderboard) --- */
     .lb-note {
-      text-align: center;
       font-family: var(--font-sub);
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -808,35 +1028,33 @@
       background: var(--color-sage-soft);
       border: 1px solid var(--color-sage);
       display: inline-block;
-      padding: 6px 16px;
+      padding: 5px 14px;
       border-radius: var(--radius-pill);
-      margin-bottom: 24px;
     }
 
     .lb-table-wrap {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-md);
       overflow-x: auto;
-      box-shadow: 0 4px 14px var(--color-shadow);
     }
 
     .lb-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 620px;
+      min-width: 540px;
     }
 
     .lb-table th,
     .lb-table td {
-      padding: 18px 22px;
+      padding: 15px 20px;
       text-align: left;
       border-bottom: 1px solid var(--color-border);
     }
 
     .lb-table th {
       font-family: var(--font-sub);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -844,15 +1062,13 @@
       background: var(--color-bg);
     }
 
-    .lb-table tr:last-child td {
-      border-bottom: none;
-    }
+    .lb-table tr:last-child td { border-bottom: none; }
 
     .lb-rank {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       color: var(--color-text-muted);
-      width: 72px;
+      width: 64px;
     }
 
     .lb-batch-cell {
@@ -862,8 +1078,8 @@
     }
 
     .lb-swatch {
-      width: 12px;
-      height: 28px;
+      width: 10px;
+      height: 24px;
       border-radius: 3px;
       background: var(--batch-color);
       flex-shrink: 0;
@@ -871,39 +1087,22 @@
 
     .lb-batch-name {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       letter-spacing: 0.05em;
       color: var(--color-text);
-    }
-
-    .lb-bar-wrap {
-      width: 100%;
-      max-width: 240px;
-      height: 10px;
-      border-radius: var(--radius-pill);
-      background: var(--color-bg);
-      border: 1px solid var(--color-border);
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .lb-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--batch-color);
     }
 
     .medal-num {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       font-weight: 700;
       color: var(--color-text);
     }
 
     .medal-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
     }
 
@@ -913,116 +1112,331 @@
 
     .lb-points {
       font-family: var(--font-display);
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       color: var(--batch-color);
       text-align: right;
     }
 
-    .lb-table th.col-right {
-      text-align: right;
-    }
+    .lb-table th.col-right { text-align: right; }
 
-    /* ==========================================================================
-       10. 4-STEP ENTRY PASS GUIDE
-       ========================================================================== */
+    /* --- Station 6: Finish Arch & Check-In Desk --- */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-bottom: 36px;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .step-card {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
-      padding: 26px 22px;
-      box-shadow: 0 2px 8px var(--color-shadow);
+      padding: 18px 16px;
     }
 
     .step-num {
       font-family: var(--font-display);
-      font-size: 2.8rem;
+      font-size: 2.2rem;
       line-height: 1;
       color: var(--color-primary);
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
 
     .step-card h3 {
       font-family: var(--font-sub);
-      font-size: 0.98rem;
+      font-size: 0.86rem;
       font-weight: 800;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--color-text);
     }
 
     .step-card p {
-      font-size: 0.88rem;
+      font-size: 0.8rem;
       color: var(--color-text-muted);
     }
 
-    /* ==========================================================================
-       11. FOOTER
-       ========================================================================== */
-    .site-footer {
-      background: var(--color-surface);
+    .station-footer {
+      margin-top: 24px;
+      padding-top: 16px;
       border-top: 1px solid var(--color-border);
-      padding-top: 40px;
-      overflow: hidden;
-    }
-
-    .footer-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      padding-bottom: 24px;
-    }
-
-    .footer-copy {
-      font-size: 0.88rem;
+      gap: 12px;
+      font-size: 0.82rem;
       color: var(--color-text-muted);
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-      list-style: none;
-    }
-
-    .footer-links a {
-      font-family: var(--font-sub);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-text-muted);
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: var(--color-primary);
-    }
-
-    .footer-watermark {
+    .station-watermark {
       font-family: var(--font-display);
-      font-size: clamp(4.2rem, 20vw, 18rem);
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
       line-height: 0.82;
       text-align: center;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--color-watermark);
       user-select: none;
-      pointer-events: none;
-      margin-bottom: -10px;
+      margin-top: 10px;
     }
 
     /* ==========================================================================
-       12. 2-STEP QR ENTRY PASS MODAL
+       8. HUD: ROUTE MINI-MAP, WALK HINT & VIEW TOGGLE
+       ========================================================================== */
+    .route-hud {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1500;
+      background: var(--color-nav-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 20px var(--color-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 148px;
+    }
+
+    .hud-distance {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: var(--color-primary);
+      text-align: center;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .hud-distance span {
+      color: var(--color-accent);
+    }
+
+    .hud-track-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 14px;
+    }
+
+    .hud-track-line {
+      position: absolute;
+      left: 4px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--color-border);
+    }
+
+    .hud-track-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 0%;
+      background: var(--color-accent);
+      transition: height 0.1s linear;
+    }
+
+    .hud-waypoint {
+      position: relative;
+      text-align: left;
+      font-family: var(--font-sub);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      padding: 3px 4px;
+      border-radius: 4px;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .hud-waypoint::before {
+      content: '';
+      position: absolute;
+      left: -13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-bg);
+      border: 2px solid var(--color-border);
+      transition: all 0.2s ease;
+    }
+
+    .hud-waypoint:hover {
+      color: var(--color-primary);
+      background: var(--color-primary-soft);
+    }
+
+    .hud-waypoint.active {
+      color: var(--color-primary);
+      font-weight: 800;
+    }
+
+    .hud-waypoint.active::before {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-50%) scale(1.25);
+    }
+
+    .hud-snap-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .hud-snap-btn {
+      padding: 5px 0;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: var(--color-surface);
+      font-family: var(--font-sub);
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--color-text);
+      transition: all 0.2s ease;
+    }
+
+    .hud-snap-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* Bottom-left 3D Walk / Flat View Toggle */
+    .view-toggle-btn {
+      position: fixed;
+      left: 22px;
+      bottom: 20px;
+      z-index: 1500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--color-nav-bg);
+      border: 1px solid var(--color-border);
+      color: var(--color-text);
+      font-family: var(--font-sub);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px var(--color-shadow);
+      transition: all 0.2s ease;
+    }
+
+    .view-toggle-btn:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .view-toggle-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-sage);
+    }
+
+    body.flat-mode .view-toggle-dot {
+      background: var(--color-accent);
+    }
+
+    /* Bottom-center Walk Hint */
+    .walk-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 1400;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--color-primary);
+      color: var(--color-on-dark);
+      font-family: var(--font-sub);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px var(--color-shadow-md);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      white-space: nowrap;
+    }
+
+    .walk-hint.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+    }
+
+    /* ==========================================================================
+       9. FLAT EDITORIAL FALLBACK MODE (Mobile / Reduced Motion / Toggle)
+       ========================================================================== */
+    body.flat-mode #scroll-spacer,
+    body.flat-mode .track-floor,
+    body.flat-mode .gantry-arch,
+    body.flat-mode .side-bollard,
+    body.flat-mode .horizon-haze,
+    body.flat-mode .route-hud,
+    body.flat-mode .walk-hint {
+      display: none !important;
+    }
+
+    body.flat-mode #stage {
+      position: relative;
+      inset: auto;
+      height: auto;
+      perspective: none;
+      overflow: visible;
+      background: var(--color-bg);
+      cursor: auto;
+      padding-top: var(--nav-height);
+    }
+
+    body.flat-mode #camera,
+    body.flat-mode #world {
+      position: relative;
+      inset: auto;
+      transform: none !important;
+      transform-style: flat;
+    }
+
+    body.flat-mode .station {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: min(1080px, 92vw);
+      margin: 0 auto 48px;
+      transform: none !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      padding-top: 24px;
+    }
+
+    body.flat-mode .station-panel {
+      box-shadow: 0 2px 10px var(--color-shadow);
+    }
+
+    body.flat-mode .events-grid {
+      max-height: none;
+      overflow: visible;
+      padding-right: 0;
+    }
+
+    /* ==========================================================================
+       10. 2-STEP QR ENTRY PASS MODAL
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1111,14 +1525,12 @@
       margin-bottom: 20px;
     }
 
-    .form-full {
-      grid-column: 1 / -1;
-    }
+    .form-full { grid-column: 1 / -1; }
 
     .field-label {
       display: block;
       font-family: var(--font-sub);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -1143,13 +1555,8 @@
       box-shadow: 0 0 0 3px var(--color-focus-ring);
     }
 
-    .modal-view {
-      display: none;
-    }
-
-    .modal-view.active {
-      display: block;
-    }
+    .modal-view { display: none; }
+    .modal-view.active { display: block; }
 
     .modal-actions {
       display: flex;
@@ -1193,18 +1600,13 @@
     .pass-body {
       padding: 20px;
       display: grid;
-      grid-template-columns: 1fr 164px;
+      grid-template-columns: 1fr 158px;
       gap: 16px;
       align-items: center;
     }
 
-    .pass-field {
-      margin-bottom: 10px;
-    }
-
-    .pass-field:last-child {
-      margin-bottom: 0;
-    }
+    .pass-field { margin-bottom: 10px; }
+    .pass-field:last-child { margin-bottom: 0; }
 
     .pass-field small {
       display: block;
@@ -1216,7 +1618,7 @@
 
     .pass-field strong {
       font-family: var(--font-sub);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--color-text);
     }
@@ -1233,10 +1635,15 @@
     }
 
     .pass-qr-box {
-      background: #fff;
+      background: var(--color-bg);
       padding: 8px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--color-border);
+    }
+
+    .pass-qr-box svg {
+      width: 100%;
+      height: auto;
     }
 
     .pass-footer {
@@ -1253,37 +1660,15 @@
     }
 
     /* ==========================================================================
-       13. PRINT CSS (Isolate Pass Ticket)
+       11. RESPONSIVE & PRINT STYLES
        ========================================================================== */
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #pass-ticket,
-      #pass-ticket * {
-        visibility: visible;
-      }
-      #pass-ticket {
-        position: fixed;
-        top: 24px;
-        left: 24px;
-        right: 24px;
-        max-width: 560px;
-        margin: 0 auto;
-        box-shadow: none;
-      }
+    @media (max-width: 1180px) {
+      .route-hud { display: none; }
     }
 
-    /* ==========================================================================
-       14. RESPONSIVE BREAKPOINTS
-       ========================================================================== */
-    @media (max-width: 1024px) {
-      .events-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    @media (max-width: 960px) {
+      .events-grid,
+      .steps-grid,
       .stats-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1293,20 +1678,13 @@
       .navbar {
         grid-template-columns: auto 1fr;
       }
-      .nav-group {
-        display: none;
-      }
-      .hamburger {
-        display: inline-flex;
-      }
+      .nav-group { display: none; }
+      .hamburger { display: inline-flex; }
     }
 
-    @media (max-width: 600px) {
-      .container {
-        padding-inline: 18px;
-      }
-      .section {
-        padding-block: 68px;
+    @media (max-width: 767px) {
+      .station-panel {
+        padding: 24px 18px;
       }
       .events-grid,
       .steps-grid,
@@ -1318,68 +1696,49 @@
         grid-template-columns: 1fr;
         justify-items: start;
       }
-      .pass-qr-box {
-        width: 164px;
-      }
-      .tbd-card {
-        padding: 32px 22px;
+      .pass-qr-box { width: 158px; }
+      .tbd-card { padding: 28px 18px; }
+      .view-toggle-btn {
+        left: 14px;
+        bottom: 14px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .marquee-track {
-        animation: none;
-      }
-      html {
-        scroll-behavior: auto;
-      }
+      .marquee-track { animation: none; }
     }
 
-    /* ==========================================================================
-       LIVE BACKGROUND (delete this whole block to turn it off)
-       ========================================================================== */
-    body { background: transparent; isolation: auto; }
-
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    /* Soft colour glows drifting around the screen */
-    body::before {
-      inset: -25%;
-      background:
-        radial-gradient(circle at 25% 30%, rgba(27, 54, 93, 0.22), transparent 32%),
-        radial-gradient(circle at 75% 35%, rgba(184, 74, 45, 0.22), transparent 30%),
-        radial-gradient(circle at 55% 75%, rgba(59, 107, 84, 0.22), transparent 32%),
-        radial-gradient(circle at 20% 78%, rgba(196, 154, 58, 0.22), transparent 28%);
-      animation: glow-drift 18s ease-in-out infinite alternate;
-    }
-
-    /* Slowly moving dot pattern */
-    body::after {
-      inset: -52px;
-      background-image: radial-gradient(rgba(31, 36, 33, 0.13) 1.5px, transparent 1.5px);
-      background-size: 26px 26px;
-      animation: dots-move 6s linear infinite;
-    }
-
-    @keyframes glow-drift {
-      0%   { transform: translate(-7%, -5%) rotate(0deg) scale(1); }
-      50%  { transform: translate(6%, 3%) rotate(12deg) scale(1.12); }
-      100% { transform: translate(-3%, 7%) rotate(-10deg) scale(1.04); }
-    }
-
-    @keyframes dots-move {
-      to { transform: translate(26px, 26px); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
+    @media print {
       body::before,
-      body::after { animation: none; }
+      .navbar-wrap,
+      .mobile-drawer,
+      #stage,
+      #scroll-spacer,
+      .route-hud,
+      .view-toggle-btn,
+      .walk-hint,
+      .modal-close,
+      .modal-title,
+      .modal-sub,
+      .modal-actions,
+      .modal-error {
+        display: none !important;
+      }
+      .modal-backdrop {
+        position: static !important;
+        background: none !important;
+        backdrop-filter: none !important;
+        opacity: 1 !important;
+        padding: 0 !important;
+      }
+      .modal-panel {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        max-height: none !important;
+      }
+      #pass-ticket {
+        border: 2px solid var(--color-text) !important;
+        box-shadow: none !important;
+      }
     }
-
-    .pass-qr-box svg { width: 100%; height: auto; }

@@ -11,22 +11,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- QR Code Generator Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <!-- ==================== SPLIT CENTERED NAVBAR ==================== -->
   <header id="navbar-wrap" class="navbar-wrap">
-    <nav class="navbar container" aria-label="Main navigation">
+    <nav class="navbar" aria-label="Main navigation">
       <!-- Left Split Links -->
       <ul class="nav-group nav-group--left">
-        <li><a href="#events" class="nav-link">Events</a></li>
-        <li><a href="#schedule" class="nav-link">Schedule</a></li>
+        <li><a href="#events" class="nav-link" data-station="2">Events</a></li>
+        <li><a href="#schedule" class="nav-link" data-station="3">Schedule</a></li>
       </ul>
 
       <!-- Centered Shield / Torch Emblem -->
-      <a href="#hero" class="brand-center" aria-label="KHELOTSAV Home">
-        <svg width="32" height="36" viewBox="0 0 36 40" fill="none" aria-hidden="true">
+      <a href="#hero" class="brand-center" data-station="0" aria-label="KHELOTSAV Home">
+        <svg width="30" height="34" viewBox="0 0 36 40" fill="none" aria-hidden="true">
           <path d="M18 2L33 8V20C33 29.5 26.5 35.8 18 38.5C9.5 35.8 3 29.5 3 20V8L18 2Z" fill="var(--color-primary)" stroke="var(--color-text)" stroke-width="1.5"/>
           <path d="M18 8C21 12.5 24 15.5 24 19.5C24 22.8 21.3 25.5 18 25.5C14.7 25.5 12 22.8 12 19.5C12 15.5 15 12.5 18 8Z" fill="var(--color-accent)"/>
           <path d="M18 14C19.6 16.5 20.8 18 20.8 20C20.8 21.5 19.5 22.8 18 22.8C16.5 22.8 15.2 21.5 15.2 20C15.2 18 16.4 16.5 18 14Z" fill="var(--color-bg)"/>
@@ -37,8 +40,8 @@
 
       <!-- Right Split Links + CTA -->
       <ul class="nav-group nav-group--right">
-        <li><a href="#leaderboard" class="nav-link">Leaderboard</a></li>
-        <li><a href="#passes" class="nav-link">Passes</a></li>
+        <li><a href="#leaderboard" class="nav-link" data-station="4">Leaderboard</a></li>
+        <li><a href="#passes" class="nav-link" data-station="5">Passes</a></li>
         <li>
           <button type="button" class="btn btn-primary btn-sm open-pass-modal">Get Entry Pass</button>
         </li>
@@ -53,261 +56,340 @@
 
   <!-- Mobile Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <a href="#events" class="drawer-link">Events</a>
-    <a href="#schedule" class="drawer-link">Schedule</a>
-    <a href="#leaderboard" class="drawer-link">Leaderboard</a>
-    <a href="#passes" class="drawer-link">Passes</a>
+    <a href="#hero" class="drawer-link" data-station="0">Start</a>
+    <a href="#events" class="drawer-link" data-station="2">Events</a>
+    <a href="#schedule" class="drawer-link" data-station="3">Schedule</a>
+    <a href="#leaderboard" class="drawer-link" data-station="4">Leaderboard</a>
+    <a href="#passes" class="drawer-link" data-station="5">Passes</a>
     <button type="button" class="btn btn-primary open-pass-modal drawer-link">Get Entry Pass</button>
   </div>
 
-  <main>
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="hero" class="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <svg class="hero-sunburst" viewBox="0 0 800 800" fill="none">
-          <circle cx="400" cy="400" r="320" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="6 10"/>
-          <circle cx="400" cy="400" r="220" stroke="var(--color-primary)" stroke-width="1" opacity="0.18"/>
-          <circle cx="400" cy="400" r="120" stroke="var(--color-border)" stroke-width="1" stroke-dasharray="4 8"/>
-          <g stroke="var(--color-border)" stroke-width="1">
-            <line x1="400" y1="20" x2="400" y2="780"/>
-            <line x1="20" y1="400" x2="780" y2="400"/>
-            <line x1="131" y1="131" x2="669" y2="669"/>
-            <line x1="669" y1="131" x2="131" y2="669"/>
-          </g>
-          <polygon points="400,56 410,96 390,96" fill="var(--color-primary)" opacity="0.24"/>
-          <polygon points="400,744 410,704 390,704" fill="var(--color-accent)" opacity="0.24"/>
-          <polygon points="56,400 96,410 96,390" fill="var(--color-sage)" opacity="0.24"/>
-          <polygon points="744,400 704,410 704,390" fill="var(--color-primary)" opacity="0.24"/>
-        </svg>
+  <!-- ==================== 3D SCROLL-TO-WALK STAGE ==================== -->
+  <div id="stage">
+    <div class="horizon-haze" aria-hidden="true"></div>
+
+    <div id="camera">
+      <div id="world">
+
+        <!-- 3D ATHLETICS TRACK GROUND PLANE -->
+        <div class="track-floor" aria-hidden="true">
+          <div class="track-lanes">
+            <!-- Ground height is 9800px; bottom = z:+1000, so bottom:(1000 - z) places marker at exact world Z -->
+            <div class="track-marker" style="bottom: 1000px;"><span>START</span></div>
+            <div class="track-marker" style="bottom: 2400px;"><span>100M</span></div>
+            <div class="track-marker" style="bottom: 3800px;"><span>200M</span></div>
+            <div class="track-marker" style="bottom: 5200px;"><span>300M</span></div>
+            <div class="track-marker" style="bottom: 6600px;"><span>400M</span></div>
+            <div class="track-marker" style="bottom: 8000px;"><span>FINISH</span></div>
+          </div>
+        </div>
+
+        <!-- OVERHEAD 3D GANTRY ARCHES (between stations) -->
+        <div class="gantry-arch" style="transform: translateZ(-700px);" aria-hidden="true">
+          <div class="gantry-pillar gantry-pillar--left"></div>
+          <div class="gantry-pillar gantry-pillar--right"></div>
+          <div class="gantry-beam">KHELOTSAV AVENUE</div>
+          <div class="bunting-row" data-pennants="18"></div>
+        </div>
+
+        <div class="gantry-arch" style="transform: translateZ(-2100px);" aria-hidden="true">
+          <div class="gantry-pillar gantry-pillar--left"></div>
+          <div class="gantry-pillar gantry-pillar--right"></div>
+          <div class="gantry-beam">EVENTS ARENA</div>
+          <div class="bunting-row" data-pennants="18"></div>
+        </div>
+
+        <div class="gantry-arch" style="transform: translateZ(-3500px);" aria-hidden="true">
+          <div class="gantry-pillar gantry-pillar--left"></div>
+          <div class="gantry-pillar gantry-pillar--right"></div>
+          <div class="gantry-beam">SCHEDULE BOARD</div>
+          <div class="bunting-row" data-pennants="18"></div>
+        </div>
+
+        <div class="gantry-arch" style="transform: translateZ(-4900px);" aria-hidden="true">
+          <div class="gantry-pillar gantry-pillar--left"></div>
+          <div class="gantry-pillar gantry-pillar--right"></div>
+          <div class="gantry-beam">CHAMPIONSHIP PODIUM</div>
+          <div class="bunting-row" data-pennants="18"></div>
+        </div>
+
+        <div class="gantry-arch" style="transform: translateZ(-6300px);" aria-hidden="true">
+          <div class="gantry-pillar gantry-pillar--left"></div>
+          <div class="gantry-pillar gantry-pillar--right"></div>
+          <div class="gantry-beam">FINISH ARCH · CHECK-IN</div>
+          <div class="bunting-row" data-pennants="18"></div>
+        </div>
+
+        <!-- SIDE DISTANCE BOLLARDS (injected dynamically by JS along the track) -->
+        <div id="bollards-container" aria-hidden="true"></div>
+
+        <!-- ==================== STATION 1: STARTING GATE (z = 0) ==================== -->
+        <section id="hero" class="station" data-index="0" data-z="0">
+          <div class="station-panel hero-wrap">
+            <svg class="hero-sunburst" viewBox="0 0 800 800" fill="none" aria-hidden="true">
+              <circle cx="400" cy="400" r="320" stroke="var(--color-border)" stroke-width="1.5" stroke-dasharray="6 10"/>
+              <circle cx="400" cy="400" r="220" stroke="var(--color-primary)" stroke-width="1" opacity="0.22"/>
+              <circle cx="400" cy="400" r="120" stroke="var(--color-border)" stroke-width="1" stroke-dasharray="4 8"/>
+              <g stroke="var(--color-border)" stroke-width="1">
+                <line x1="400" y1="20" x2="400" y2="780"/>
+                <line x1="20" y1="400" x2="780" y2="400"/>
+                <line x1="131" y1="131" x2="669" y2="669"/>
+                <line x1="669" y1="131" x2="131" y2="669"/>
+              </g>
+            </svg>
+
+            <div class="hero-inner">
+              <div class="batch-pill">
+                <span class="batch-pill-dot" aria-hidden="true"></span>
+                2K24 · 2K25 · 2K26
+              </div>
+
+              <h1 class="hero-title">KHELOTSAV</h1>
+
+              <p class="hero-subtitle">
+                Three batches. Seventeen events. One annual college sports fest celebrating grit, teamwork, and campus pride.
+              </p>
+
+              <div class="status-bar">
+                <span class="status-bar-dot" aria-hidden="true"></span>
+                SCHEDULE &amp; DATES: YET TO BE DECIDED
+              </div>
+
+              <div class="hero-ctas">
+                <button type="button" class="btn btn-primary open-pass-modal">Get Athlete Pass</button>
+                <button type="button" class="btn btn-outline" id="btn-start-walking">Start Walking ↓</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STATION 2: OVERVIEW PAVILION (z = -1400) ==================== -->
+        <section id="overview" class="station" data-index="1" data-z="-1400">
+          <div class="station-panel">
+            <div class="section-head">
+              <span class="section-kicker">Festival Overview</span>
+              <h2 class="section-title">The <span class="primary">Avenue</span></h2>
+            </div>
+
+            <div class="marquee-box" aria-hidden="true">
+              <div class="marquee-band">
+                <div class="marquee-track">
+                  <span class="marquee-item">KHELOTSAV · 2K24 · 2K25 · 2K26 · FOOTBALL · CRICKET · ATHLETICS · RELAYS ·</span>
+                  <span class="marquee-item">KHELOTSAV · 2K24 · 2K25 · 2K26 · FOOTBALL · CRICKET · ATHLETICS · RELAYS ·</span>
+                  <span class="marquee-item">KHELOTSAV · 2K24 · 2K25 · 2K26 · FOOTBALL · CRICKET · ATHLETICS · RELAYS ·</span>
+                  <span class="marquee-item">KHELOTSAV · 2K24 · 2K25 · 2K26 · FOOTBALL · CRICKET · ATHLETICS · RELAYS ·</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card" style="--stat-accent: var(--color-primary);">
+                <div class="stat-num">17</div>
+                <div class="stat-label">Events</div>
+              </div>
+              <div class="stat-card" style="--stat-accent: var(--color-accent);">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Competing Batches</div>
+              </div>
+              <div class="stat-card" style="--stat-accent: var(--color-sage);">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Categories · Team / Indiv / Relay</div>
+              </div>
+              <div class="stat-card" style="--stat-accent: var(--color-text);">
+                <div class="stat-num">TBD</div>
+                <div class="stat-label">Dates &amp; Schedule</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STATION 3: EVENTS ARENA (z = -2800) ==================== -->
+        <section id="events" class="station" data-index="2" data-z="-2800">
+          <div class="station-panel">
+            <div class="section-head">
+              <span class="section-kicker">Official Lineup</span>
+              <h2 class="section-title">Events &amp; <span class="primary">Disciplines</span></h2>
+              <p class="section-desc">Filter across Team, Individual, and Relay categories. Scroll inside the grid to browse all 17 events, or click Register to pre-select an event.</p>
+            </div>
+
+            <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="Filter events by category">
+              <button type="button" class="filter-tab active" data-filter="All">All (17)</button>
+              <button type="button" class="filter-tab" data-filter="Team">Team (6)</button>
+              <button type="button" class="filter-tab" data-filter="Individual">Individual (9)</button>
+              <button type="button" class="filter-tab" data-filter="Relay">Relay (2)</button>
+            </div>
+
+            <div id="events-grid" class="events-grid" tabindex="0" aria-label="Scrollable events list">
+              <!-- Populated dynamically by JavaScript -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STATION 4: SCHEDULE BOARD (z = -4200) ==================== -->
+        <section id="schedule" class="station" data-index="3" data-z="-4200">
+          <div class="station-panel">
+            <div class="section-head">
+              <span class="section-kicker">Fixtures &amp; Timings</span>
+              <h2 class="section-title">Event <span class="accent">Schedule</span></h2>
+            </div>
+
+            <div class="tbd-card">
+              <span class="tbd-badge">To Be Announced</span>
+              <h3>Yet to Be Decided</h3>
+              <p>Match fixtures, track heats, field event slots, and official reporting timings are currently being finalized. This board will be updated once the schedule is published.</p>
+              <button type="button" class="btn btn-accent open-pass-modal">Pre-Register for Entry Pass</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STATION 5: CHAMPIONSHIP PODIUM (z = -5600) ==================== -->
+        <section id="leaderboard" class="station" data-index="4" data-z="-5600">
+          <div class="station-panel">
+            <div class="section-head">
+              <span class="section-kicker">Championship Tally</span>
+              <h2 class="section-title">Batch <span class="sage">Leaderboard</span></h2>
+              <span class="lb-note">Pre-Event Standings — Scores update once events begin</span>
+            </div>
+
+            <div class="lb-table-wrap">
+              <table class="lb-table" aria-label="Batch Leaderboard Standings">
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Batch</th>
+                    <th>Gold</th>
+                    <th>Silver</th>
+                    <th>Bronze</th>
+                    <th class="col-right">Points</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="--batch-color: var(--color-primary);">
+                    <td class="lb-rank">—</td>
+                    <td>
+                      <div class="lb-batch-cell">
+                        <span class="lb-swatch" aria-hidden="true"></span>
+                        <div class="lb-batch-name">2K24</div>
+                      </div>
+                    </td>
+                    <td><span class="medal-num"><span class="medal-dot medal-gold" aria-hidden="true"></span>0</span></td>
+                    <td><span class="medal-num"><span class="medal-dot medal-silver" aria-hidden="true"></span>0</span></td>
+                    <td><span class="medal-num"><span class="medal-dot medal-bronze" aria-hidden="true"></span>0</span></td>
+                    <td class="lb-points">0 PTS</td>
+                  </tr>
+                  <tr style="--batch-color: var(--color-accent);">
+                    <td class="lb-rank">—</td>
+                    <td>
+                      <div class="lb-batch-cell">
+                        <span class="lb-swatch" aria-hidden="true"></span>
+                        <div class="lb-batch-name">2K25</div>
+                      </div>
+                    </td>
+                    <td><span class="medal-num"><span class="medal-dot medal-gold" aria-hidden="true"></span>0</span></td>
+                    <td><span class="medal-num"><span class="medal-dot medal-silver" aria-hidden="true"></span>0</span></td>
+                    <td><span class="medal-num"><span class="medal-dot medal-bronze" aria-hidden="true"></span>0</span></td>
+                    <td class="lb-points">0 PTS</td>
+                  </tr>
+                  <tr style="--batch-color: var(--color-sage);">
+                    <td class="lb-rank">—</td>
+                    <td>
+                      <div class="lb-batch-cell">
+                        <span class="lb-swatch" aria-hidden="true"></span>
+                        <div class="lb-batch-name">2K26</div>
+                      </div>
+                    </td>
+                    <td><span class="medal-num"><span class="medal-dot medal-gold" aria-hidden="true"></span>0</span></td>
+                    <td><span class="medal-num"><span class="medal-dot medal-silver" aria-hidden="true"></span>0</span></td>
+                    <td><span class="medal-num"><span class="medal-dot medal-bronze" aria-hidden="true"></span>0</span></td>
+                    <td class="lb-points">0 PTS</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STATION 6: FINISH ARCH & CHECK-IN (z = -7000) ==================== -->
+        <section id="passes" class="station" data-index="5" data-z="-7000">
+          <div class="station-panel">
+            <div class="section-head">
+              <span class="section-kicker">Athlete Check-In</span>
+              <h2 class="section-title">How to Get Your <span class="primary">Pass</span></h2>
+            </div>
+
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-num">01</div>
+                <h3>Choose Event &amp; Batch</h3>
+                <p>Select your batch (2K24, 2K25, or 2K26) and the event you are competing in.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">02</div>
+                <h3>Enter Athlete Details</h3>
+                <p>Fill in your full name and college roll number or student ID.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">03</div>
+                <h3>Generate Digital QR Pass</h3>
+                <p>Instantly receive a unique pass ID and printable QR entry ticket.</p>
+              </div>
+              <div class="step-card">
+                <div class="step-num">04</div>
+                <h3>Check In on Event Day</h3>
+                <p>Present your digital or printed pass at the ground desk before your event.</p>
+              </div>
+            </div>
+
+            <div style="text-align: center;">
+              <button type="button" class="btn btn-primary open-pass-modal">Generate Your Pass</button>
+            </div>
+
+            <footer class="station-footer">
+              <span>&copy; KHELOTSAV Annual Sports Fest</span>
+              <span>2K24 · 2K25 · 2K26</span>
+            </footer>
+            <div class="station-watermark" aria-hidden="true">KHELOTSAV</div>
+          </div>
+        </section>
+
+      </div><!-- /#world -->
+    </div><!-- /#camera -->
+  </div><!-- /#stage -->
+
+  <!-- Native Scroll Spacer (drives 3D Z-axis in 3D Walk mode) -->
+  <div id="scroll-spacer" aria-hidden="true"></div>
+
+  <!-- ==================== HUD OVERLAYS ==================== -->
+  <!-- Right-side Route Mini-Map HUD -->
+  <aside id="route-hud" class="route-hud" aria-label="Track Route Navigation">
+    <div id="hud-distance" class="hud-distance"><span>0M</span> / 500M</div>
+    <div class="hud-track-wrap">
+      <div class="hud-track-line" aria-hidden="true">
+        <div id="hud-track-fill" class="hud-track-fill"></div>
       </div>
-
-      <div class="hero-content">
-        <div class="batch-pill">
-          <span class="batch-pill-dot" aria-hidden="true"></span>
-          2K24 · 2K25 · 2K26
-        </div>
-
-        <h1 class="hero-title">KHELOTSAV</h1>
-
-        <p class="hero-subtitle">
-          Three batches. Seventeen events. One annual college sports fest celebrating grit, teamwork, and campus pride.
-        </p>
-
-        <div class="status-bar">
-          <span class="status-bar-dot" aria-hidden="true"></span>
-          SCHEDULE &amp; DATES: YET TO BE DECIDED
-        </div>
-
-        <div class="hero-ctas">
-          <button type="button" class="btn btn-primary open-pass-modal">Get Athlete Pass</button>
-          <a href="#events" class="btn btn-outline">Browse 17 Events</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DUAL-LAYER ANGLED MARQUEE ==================== -->
-    <div class="marquee-stage" aria-hidden="true">
-      <div class="marquee-band marquee-band--front">
-        <div class="marquee-track">
-          <span class="marquee-item">KHELOTSAV · 2K24 · 2K25 · 2K26 · FOOTBALL · CRICKET · ATHLETICS · RELAYS ·</span>
-          <span class="marquee-item">KHELOTSAV · 2K24 · 2K25 · 2K26 · FOOTBALL · CRICKET · ATHLETICS · RELAYS ·</span>
-          <span class="marquee-item">KHELOTSAV · 2K24 · 2K25 · 2K26 · FOOTBALL · CRICKET · ATHLETICS · RELAYS ·</span>
-          <span class="marquee-item">KHELOTSAV · 2K24 · 2K25 · 2K26 · FOOTBALL · CRICKET · ATHLETICS · RELAYS ·</span>
-        </div>
-      </div>
-      <div class="marquee-band marquee-band--back">
-        <div class="marquee-track">
-          <span class="marquee-item">17 OFFICIAL EVENTS · TEAM · INDIVIDUAL · RELAY · THREE BATCHES · ONE TROPHY ·</span>
-          <span class="marquee-item">17 OFFICIAL EVENTS · TEAM · INDIVIDUAL · RELAY · THREE BATCHES · ONE TROPHY ·</span>
-          <span class="marquee-item">17 OFFICIAL EVENTS · TEAM · INDIVIDUAL · RELAY · THREE BATCHES · ONE TROPHY ·</span>
-          <span class="marquee-item">17 OFFICIAL EVENTS · TEAM · INDIVIDUAL · RELAY · THREE BATCHES · ONE TROPHY ·</span>
-        </div>
-      </div>
+      <button type="button" class="hud-waypoint active" data-station="0">01 Start</button>
+      <button type="button" class="hud-waypoint" data-station="1">02 Overview</button>
+      <button type="button" class="hud-waypoint" data-station="2">03 Events</button>
+      <button type="button" class="hud-waypoint" data-station="3">04 Schedule</button>
+      <button type="button" class="hud-waypoint" data-station="4">05 Standings</button>
+      <button type="button" class="hud-waypoint" data-station="5">06 Passes</button>
     </div>
-
-    <!-- ==================== STATS STRIP ==================== -->
-    <section class="stats-strip container" aria-label="Festival Overview">
-      <div class="stats-grid">
-        <div class="stat-card" style="--stat-accent: var(--color-primary);">
-          <div class="stat-num" data-target="17">17</div>
-          <div class="stat-label">Events</div>
-        </div>
-        <div class="stat-card" style="--stat-accent: var(--color-accent);">
-          <div class="stat-num" data-target="3">3</div>
-          <div class="stat-label">Competing Batches</div>
-        </div>
-        <div class="stat-card" style="--stat-accent: var(--color-sage);">
-          <div class="stat-num" data-target="3">3</div>
-          <div class="stat-label">Categories · Team / Indiv / Relay</div>
-        </div>
-        <div class="stat-card" style="--stat-accent: var(--color-text);">
-          <div class="stat-num">TBD</div>
-          <div class="stat-label">Dates &amp; Schedule</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 17 FILTERABLE EVENTS ==================== -->
-    <section id="events" class="section container">
-      <div class="section-head">
-        <span class="section-kicker">Official Lineup</span>
-        <h2 class="section-title">Events &amp; <span class="primary">Disciplines</span></h2>
-        <p class="section-desc">Filter across Team, Individual, and Relay categories. Click Register on any card to pre-select that event in your athlete pass.</p>
-      </div>
-
-      <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="Filter events by category">
-        <button type="button" class="filter-tab active" data-filter="All">All (17)</button>
-        <button type="button" class="filter-tab" data-filter="Team">Team (6)</button>
-        <button type="button" class="filter-tab" data-filter="Individual">Individual (9)</button>
-        <button type="button" class="filter-tab" data-filter="Relay">Relay (2)</button>
-      </div>
-
-      <div id="events-grid" class="events-grid">
-        <!-- Populated dynamically by JavaScript -->
-      </div>
-    </section>
-
-    <!-- ==================== SCHEDULE (YET TO BE DECIDED) ==================== -->
-    <section id="schedule" class="section container">
-      <div class="section-head">
-        <span class="section-kicker">Fixtures &amp; Timings</span>
-        <h2 class="section-title">Event <span class="accent">Schedule</span></h2>
-      </div>
-
-      <div class="tbd-card">
-        <span class="tbd-badge">To Be Announced</span>
-        <h3>Yet to Be Decided</h3>
-        <p>Match fixtures, track heats, field event slots, and official reporting timings are currently being finalized. This page will be updated once the schedule is published.</p>
-        <button type="button" class="btn btn-accent open-pass-modal">Pre-Register for Entry Pass</button>
-      </div>
-    </section>
-
-    <!-- ==================== BATCH LEADERBOARD ==================== -->
-    <section id="leaderboard" class="section container">
-      <div class="section-head">
-        <span class="section-kicker">Championship Tally</span>
-        <h2 class="section-title">Batch <span class="sage">Leaderboard</span></h2>
-        <span class="lb-note">Pre-Event Standings — Scores update once events begin</span>
-      </div>
-
-      <div class="lb-table-wrap">
-        <table class="lb-table" aria-label="Batch Leaderboard Standings">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Batch</th>
-              <th>Gold</th>
-              <th>Silver</th>
-              <th>Bronze</th>
-              <th class="col-right">Points</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr style="--batch-color: var(--color-primary);">
-              <td class="lb-rank">—</td>
-              <td>
-                <div class="lb-batch-cell">
-                  <span class="lb-swatch" aria-hidden="true"></span>
-                  <div>
-                    <div class="lb-batch-name">2K24</div>
-                    <div class="lb-bar-wrap"><div class="lb-bar-fill"></div></div>
-                  </div>
-                </div>
-              </td>
-              <td><span class="medal-num"><span class="medal-dot medal-gold" aria-hidden="true"></span>0</span></td>
-              <td><span class="medal-num"><span class="medal-dot medal-silver" aria-hidden="true"></span>0</span></td>
-              <td><span class="medal-num"><span class="medal-dot medal-bronze" aria-hidden="true"></span>0</span></td>
-              <td class="lb-points">0 PTS</td>
-            </tr>
-            <tr style="--batch-color: var(--color-accent);">
-              <td class="lb-rank">—</td>
-              <td>
-                <div class="lb-batch-cell">
-                  <span class="lb-swatch" aria-hidden="true"></span>
-                  <div>
-                    <div class="lb-batch-name">2K25</div>
-                    <div class="lb-bar-wrap"><div class="lb-bar-fill"></div></div>
-                  </div>
-                </div>
-              </td>
-              <td><span class="medal-num"><span class="medal-dot medal-gold" aria-hidden="true"></span>0</span></td>
-              <td><span class="medal-num"><span class="medal-dot medal-silver" aria-hidden="true"></span>0</span></td>
-              <td><span class="medal-num"><span class="medal-dot medal-bronze" aria-hidden="true"></span>0</span></td>
-              <td class="lb-points">0 PTS</td>
-            </tr>
-            <tr style="--batch-color: var(--color-sage);">
-              <td class="lb-rank">—</td>
-              <td>
-                <div class="lb-batch-cell">
-                  <span class="lb-swatch" aria-hidden="true"></span>
-                  <div>
-                    <div class="lb-batch-name">2K26</div>
-                    <div class="lb-bar-wrap"><div class="lb-bar-fill"></div></div>
-                  </div>
-                </div>
-              </td>
-              <td><span class="medal-num"><span class="medal-dot medal-gold" aria-hidden="true"></span>0</span></td>
-              <td><span class="medal-num"><span class="medal-dot medal-silver" aria-hidden="true"></span>0</span></td>
-              <td><span class="medal-num"><span class="medal-dot medal-bronze" aria-hidden="true"></span>0</span></td>
-              <td class="lb-points">0 PTS</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ==================== 4-STEP ENTRY PASS GUIDE ==================== -->
-    <section id="passes" class="section container">
-      <div class="section-head">
-        <span class="section-kicker">Athlete Check-In</span>
-        <h2 class="section-title">How to Get Your <span class="primary">Pass</span></h2>
-        <p class="section-desc">Generate your digital QR entry pass in seconds and keep it ready for event day check-in.</p>
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <h3>Choose Event &amp; Batch</h3>
-          <p>Select your batch (2K24, 2K25, or 2K26) and the event you are competing in.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <h3>Enter Athlete Details</h3>
-          <p>Fill in your full name and college roll number or student ID.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <h3>Generate Digital QR Pass</h3>
-          <p>Instantly receive a unique pass ID and printable QR entry ticket.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <h3>Check In on Event Day</h3>
-          <p>Present your digital or printed pass at the ground desk before your event.</p>
-        </div>
-      </div>
-
-      <div style="text-align: center;">
-        <button type="button" class="btn btn-primary open-pass-modal">Generate Your Pass</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bar">
-        <p class="footer-copy">&copy; KHELOTSAV Annual Sports Fest</p>
-        <ul class="footer-links">
-          <li><a href="#events">Events</a></li>
-          <li><a href="#schedule">Schedule</a></li>
-          <li><a href="#leaderboard">Leaderboard</a></li>
-          <li><a href="#passes">Passes</a></li>
-        </ul>
-      </div>
+    <div class="hud-snap-btns">
+      <button type="button" id="hud-prev" class="hud-snap-btn" aria-label="Previous station">← Prev</button>
+      <button type="button" id="hud-next" class="hud-snap-btn" aria-label="Next station">Next →</button>
     </div>
-    <div class="footer-watermark" aria-hidden="true">KHELOTSAV</div>
-  </footer>
+  </aside>
+
+  <!-- Bottom-left 3D Walk / Flat View Toggle -->
+  <button type="button" id="view-toggle" class="view-toggle-btn" aria-pressed="false">
+    <span class="view-toggle-dot" aria-hidden="true"></span>
+    <span id="view-toggle-label">3D Walk</span>
+  </button>
+
+  <!-- Bottom-center Walk Hint -->
+  <div id="walk-hint" class="walk-hint" role="status">
+    Scroll or press W / ↓ to walk · Drag to look
+  </div>
 
   <!-- ==================== 2-STEP QR ENTRY PASS MODAL ==================== -->
   <div id="pass-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
@@ -327,11 +409,11 @@
           <div class="form-grid">
             <div class="form-full">
               <label class="field-label" for="p-name">Full Name</label>
-              <input id="p-name" class="form-input" type="text" placeholder="e.g., Shreyas Kamal" required />
+              <input id="p-name" class="form-input" type="text" placeholder="e.g., Arjun Verma" required />
             </div>
             <div>
               <label class="field-label" for="p-roll">Roll Number / College ID</label>
-              <input id="p-roll" class="form-input" type="text" placeholder="e.g., BTECH/60074/25" required />
+              <input id="p-roll" class="form-input" type="text" placeholder="e.g., 2K24-CSE-042" required />
             </div>
             <div>
               <label class="field-label" for="p-batch">Batch</label>
@@ -422,16 +504,296 @@
     </div>
   </div>
 
+  <!-- Hidden textarea for iframe-safe clipboard copying -->
   <textarea id="clipboard-helper" style="position:fixed;left:-9999px;opacity:0;" aria-hidden="true"></textarea>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       'use strict';
 
-      /* ----------------------------------------------------------------------
-         1. 17 OFFICIAL EVENTS DATA
-         ---------------------------------------------------------------------- */
+      /* ======================================================================
+         1. POPULATE 3D ENVIRONMENT PROPS (PENNANTS & SIDE BOLLARDS)
+         ====================================================================== */
+      document.querySelectorAll('.bunting-row[data-pennants]').forEach((row) => {
+        const count = parseInt(row.dataset.pennants, 10) || 16;
+        let html = '';
+        for (let i = 0; i < count; i++) {
+          html += '<span class="pennant"></span>';
+        }
+        row.innerHTML = html;
+      });
+
+      const bollardsContainer = document.getElementById('bollards-container');
+      if (bollardsContainer) {
+        let bollardsHtml = '';
+        for (let z = -350; z >= -7700; z -= 350) {
+          bollardsHtml += `
+            <div class="side-bollard side-bollard--left" style="transform: translateZ(${z}px);"></div>
+            <div class="side-bollard side-bollard--right" style="transform: translateZ(${z}px);"></div>
+          `;
+        }
+        bollardsContainer.innerHTML = bollardsHtml;
+      }
+
+      /* ======================================================================
+         2. 3D SCROLL-TO-WALK ENGINE
+         ====================================================================== */
+      const MAX_Z = 7000;
+      const STATION_ZS = [0, 1400, 2800, 4200, 5600, 7000];
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const stage = document.getElementById('stage');
+      const camera = document.getElementById('camera');
+      const world = document.getElementById('world');
+      const stations = Array.from(document.querySelectorAll('.station'));
+      const waypoints = Array.from(document.querySelectorAll('.hud-waypoint'));
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const hudDistance = document.getElementById('hud-distance');
+      const hudTrackFill = document.getElementById('hud-track-fill');
+      const walkHint = document.getElementById('walk-hint');
+      const viewToggleBtn = document.getElementById('view-toggle');
+      const viewToggleLabel = document.getElementById('view-toggle-label');
+      const eventsGrid = document.getElementById('events-grid');
+
+      let isFlatMode = prefersReducedMotion || window.innerWidth < 768;
+      let targetZ = 0;
+      let currentZ = 0;
+      let walkPhase = 0;
+      let activeStationIdx = 0;
+      let hasScrolled = false;
+
+      // Look / tilt state
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let dragTiltX = 0;
+      let dragTiltY = 0;
+      let mouseTiltX = 0;
+      let mouseTiltY = 0;
+      let currentTiltX = 0;
+      let currentTiltY = 0;
+
+      function applyViewMode(flat) {
+        isFlatMode = flat;
+        document.body.classList.toggle('flat-mode', isFlatMode);
+        if (viewToggleBtn) viewToggleBtn.setAttribute('aria-pressed', String(isFlatMode));
+        if (viewToggleLabel) viewToggleLabel.textContent = isFlatMode ? 'Flat View' : '3D Walk';
+        if (!isFlatMode) {
+          syncTargetFromScroll();
+        }
+      }
+      applyViewMode(isFlatMode);
+
+      viewToggleBtn?.addEventListener('click', () => {
+        applyViewMode(!isFlatMode);
+      });
+
+      function getMaxScroll() {
+        return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }
+
+      function syncTargetFromScroll() {
+        if (isFlatMode) return;
+        const progress = Math.min(1, Math.max(0, window.scrollY / getMaxScroll()));
+        targetZ = progress * MAX_Z;
+        if (!hasScrolled && window.scrollY > 40) {
+          hasScrolled = true;
+          walkHint?.classList.add('is-hidden');
+        }
+      }
+
+      window.addEventListener('scroll', syncTargetFromScroll, { passive: true });
+      window.addEventListener('resize', () => {
+        if (!isFlatMode) syncTargetFromScroll();
+      });
+
+      function scrollToStation(index) {
+        const clamped = Math.min(stations.length - 1, Math.max(0, index));
+        if (isFlatMode) {
+          stations[clamped]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        const ratio = STATION_ZS[clamped] / MAX_Z;
+        window.scrollTo({
+          top: ratio * getMaxScroll(),
+          behavior: 'smooth'
+        });
+      }
+
+      // Wire nav links, drawer links, waypoints, and HUD buttons
+      document.querySelectorAll('[data-station]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const idx = parseInt(el.dataset.station, 10);
+          if (!Number.isNaN(idx)) scrollToStation(idx);
+        });
+      });
+
+      document.getElementById('btn-start-walking')?.addEventListener('click', () => scrollToStation(1));
+      document.getElementById('hud-prev')?.addEventListener('click', () => scrollToStation(activeStationIdx - 1));
+      document.getElementById('hud-next')?.addEventListener('click', () => scrollToStation(activeStationIdx + 1));
+
+      // Drag-to-look & subtle mouse move parallax
+      stage?.addEventListener('pointerdown', (e) => {
+        if (isFlatMode) return;
+        if (e.target.closest('button, a, input, select, .events-grid')) return;
+        isDragging = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        stage.classList.add('is-dragging');
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (isFlatMode) return;
+        const nx = (e.clientX / window.innerWidth) * 2 - 1;
+        const ny = (e.clientY / window.innerHeight) * 2 - 1;
+        mouseTiltY = -nx * 1.5;
+        mouseTiltX = ny * 1.2;
+
+        if (isDragging) {
+          const dx = (e.clientX - dragStartX) / window.innerWidth;
+          const dy = (e.clientY - dragStartY) / window.innerHeight;
+          dragTiltY = Math.max(-5, Math.min(5, -dx * 16));
+          dragTiltX = Math.max(-4, Math.min(4, dy * 12));
+        }
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        dragTiltX = 0;
+        dragTiltY = 0;
+        stage?.classList.remove('is-dragging');
+      });
+
+      // Keyboard navigation (W / ArrowUp = forward, S / ArrowDown = backward)
+      window.addEventListener('keydown', (e) => {
+        if (isFlatMode) return;
+        const tag = document.activeElement?.tagName;
+        const modalOpen = document.getElementById('pass-modal')?.classList.contains('is-open');
+        if (modalOpen || tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+        const step = window.innerHeight * 0.35;
+        if (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          window.scrollBy({ top: step, behavior: 'smooth' });
+        } else if (e.key === 's' || e.key === 'S' || e.key === 'ArrowDown') {
+          e.preventDefault();
+          window.scrollBy({ top: -step, behavior: 'smooth' });
+        }
+      });
+
+      // Isolate wheel scroll inside .events-grid when hovered until top/bottom edge
+      eventsGrid?.addEventListener('wheel', (e) => {
+        if (isFlatMode) return;
+        const atTop = eventsGrid.scrollTop <= 0;
+        const atBottom = eventsGrid.scrollTop + eventsGrid.clientHeight >= eventsGrid.scrollHeight - 2;
+        if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) {
+          e.stopPropagation();
+        }
+      }, { passive: true });
+
+      // Main requestAnimationFrame loop
+      function animate() {
+        try {
+          if (!isFlatMode) {
+            // Inertial lerp
+            const prevZ = currentZ;
+            currentZ += (targetZ - currentZ) * 0.085;
+            const velocity = currentZ - prevZ;
+            const speed = Math.abs(velocity);
+
+            // Walking head-bob (vertical sine wave + tiny roll)
+            let bobY = 0;
+            let rollZ = 0;
+            if (!prefersReducedMotion && speed > 0.15) {
+              walkPhase += speed * 0.022;
+              const intensity = Math.min(1, speed / 32);
+              bobY = Math.sin(walkPhase) * 7.5 * intensity;
+              rollZ = Math.cos(walkPhase * 0.5) * 0.6 * intensity;
+            }
+
+            // Smooth camera tilt
+            const desiredTiltX = Math.max(-5, Math.min(5, mouseTiltX + dragTiltX));
+            const desiredTiltY = Math.max(-5, Math.min(5, mouseTiltY + dragTiltY));
+            currentTiltX += (desiredTiltX - currentTiltX) * 0.08;
+            currentTiltY += (desiredTiltY - currentTiltY) * 0.08;
+
+            camera.style.transform = `translate3d(0, ${bobY.toFixed(2)}px, 0) rotateX(${currentTiltX.toFixed(2)}deg) rotateY(${currentTiltY.toFixed(2)}deg) rotateZ(${rollZ.toFixed(2)}deg)`;
+            world.style.transform = `translate3d(0, 0, ${currentZ.toFixed(1)}px)`;
+
+            // Update station visibility & focal state
+            let closestIdx = 0;
+            let closestDist = Infinity;
+
+            stations.forEach((st, idx) => {
+              const stZ = parseFloat(st.dataset.z || '0'); // negative Z
+              const relZ = stZ + currentZ; // 0 when centered on camera
+              const dist = Math.abs(relZ);
+
+              if (dist < closestDist) {
+                closestDist = dist;
+                closestIdx = idx;
+              }
+
+              st.style.transform = `translate3d(-50%, -50%, ${stZ}px)`;
+
+              // Focal zone: active between -450 and +250
+              const inFocal = relZ >= -450 && relZ <= 250;
+              st.classList.toggle('is-active', inFocal);
+
+              // Smooth fade in from distance (-1600 to -450) and fade out past camera (+150 to +500)
+              let opacity = 0;
+              if (inFocal) {
+                opacity = 1;
+              } else if (relZ < -450 && relZ > -1900) {
+                opacity = Math.max(0, 1 - (-450 - relZ) / 1450) * 0.85;
+              } else if (relZ > 250 && relZ < 550) {
+                opacity = Math.max(0, 1 - (relZ - 250) / 300);
+              }
+              st.style.opacity = opacity.toFixed(3);
+            });
+
+            // Update HUD & active nav
+            if (closestIdx !== activeStationIdx) {
+              activeStationIdx = closestIdx;
+              waypoints.forEach((wp, i) => wp.classList.toggle('active', i === activeStationIdx));
+              navLinks.forEach((nl) => nl.classList.toggle('active', parseInt(nl.dataset.station, 10) === activeStationIdx));
+            }
+
+            const progress = Math.min(1, Math.max(0, currentZ / MAX_Z));
+            const meters = Math.round(progress * 500);
+            if (hudDistance) hudDistance.innerHTML = `<span>${meters}M</span> / 500M`;
+            if (hudTrackFill) hudTrackFill.style.height = `${(progress * 100).toFixed(1)}%`;
+          }
+        } catch (err) {
+          console.error('3D Walk loop error:', err);
+        }
+        requestAnimationFrame(animate);
+      }
+      requestAnimationFrame(animate);
+
+      /* ======================================================================
+         3. MOBILE DRAWER
+         ====================================================================== */
+      const hamburger = document.getElementById('hamburger');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      function toggleDrawer(force) {
+        const isOpen = typeof force === 'boolean' ? force : !mobileDrawer.classList.contains('is-open');
+        mobileDrawer.classList.toggle('is-open', isOpen);
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      hamburger?.addEventListener('click', () => toggleDrawer());
+      document.querySelectorAll('.drawer-link').forEach((link) => {
+        link.addEventListener('click', () => toggleDrawer(false));
+      });
+
+      /* ======================================================================
+         4. 17 OFFICIAL EVENTS DATA & FILTERING
+         ====================================================================== */
       const EVENTS = [
         // Team (6)
         { name: 'Football', cat: 'Team', desc: 'Full-pitch knockout rivalry between 2K24, 2K25, and 2K26.', icon: 'football' },
@@ -452,7 +814,7 @@
         { name: 'Shot Put', cat: 'Individual', desc: 'Explosive strength and form inside the throwing ring.', icon: 'field' },
         // Relay (2)
         { name: '4x100m Relay', cat: 'Relay', desc: 'Four sprinters, three clean baton exchanges.', icon: 'relay' },
-        { name: '4x400m Relay', cat: 'Relay', desc: 'The ultimate batch endurance and teamwork race.', icon: 'relay' },
+        { name: '4x400m Relay', cat: 'Relay', desc: 'The ultimate batch endurance and teamwork race.', icon: 'relay' }
       ];
 
       function getEventIcon(type) {
@@ -465,7 +827,7 @@
           basketball: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="32" cy="32" r="22" fill="currentColor" fill-opacity="0.12"/><path d="M10 32h44M32 10v44M17 17c8 8 8 22 0 30M47 17c-8 8-8 22 0 30"/></svg>',
           track: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="15" r="5.5" fill="currentColor"/><path d="M18 28l12-5 8 8-10 10-10-3M38 31l11 3M28 41l8 13M16 50h12"/></svg>',
           field: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M14 48L50 14M42 14h8v8"/><circle cx="20" cy="42" r="5" fill="currentColor" fill-opacity="0.25"/></svg>',
-          relay: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="14" y="27" width="36" height="10" rx="5" transform="rotate(-24 32 32)" fill="currentColor" fill-opacity="0.18"/><path d="M12 50h40"/></svg>',
+          relay: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="14" y="27" width="36" height="10" rx="5" transform="rotate(-24 32 32)" fill="currentColor" fill-opacity="0.18"/><path d="M12 50h40"/></svg>'
         };
         return icons[type] || icons.track;
       }
@@ -473,63 +835,13 @@
       const CAT_STYLES = {
         Team: { color: 'var(--color-primary)', bg: 'var(--color-primary-soft)' },
         Individual: { color: 'var(--color-sage)', bg: 'var(--color-sage-soft)' },
-        Relay: { color: 'var(--color-accent)', bg: 'var(--color-accent-soft)' },
+        Relay: { color: 'var(--color-accent)', bg: 'var(--color-accent-soft)' }
       };
 
-      /* ----------------------------------------------------------------------
-         2. NAVBAR SCROLL & MOBILE DRAWER
-         ---------------------------------------------------------------------- */
-      const navbarWrap = document.getElementById('navbar-wrap');
-      const hamburger = document.getElementById('hamburger');
-      const mobileDrawer = document.getElementById('mobile-drawer');
-
-      window.addEventListener('scroll', () => {
-        navbarWrap?.classList.toggle('scrolled', window.scrollY > 16);
-      }, { passive: true });
-
-      function toggleDrawer(force) {
-        const isOpen = typeof force === 'boolean' ? force : !mobileDrawer.classList.contains('is-open');
-        mobileDrawer.classList.toggle('is-open', isOpen);
-        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
-        hamburger.setAttribute('aria-expanded', String(isOpen));
-      }
-
-      hamburger?.addEventListener('click', () => toggleDrawer());
-      document.querySelectorAll('.drawer-link').forEach((link) => {
-        link.addEventListener('click', () => toggleDrawer(false));
-      });
-
-      /* ----------------------------------------------------------------------
-         3. STATS COUNT-UP (displays final value immediately as fallback)
-         ---------------------------------------------------------------------- */
-      const statNums = document.querySelectorAll('.stat-num[data-target]');
-      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const obs = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            const target = parseInt(el.dataset.target, 10);
-            const start = performance.now();
-            const dur = 700;
-            function tick(now) {
-              const p = Math.min(1, (now - start) / dur);
-              el.textContent = Math.round(p * target);
-              if (p < 1) requestAnimationFrame(tick);
-            }
-            requestAnimationFrame(tick);
-            obs.unobserve(el);
-          });
-        }, { threshold: 0.4 });
-        statNums.forEach((el) => obs.observe(el));
-      }
-
-      /* ----------------------------------------------------------------------
-         4. RENDER & FILTER EVENTS
-         ---------------------------------------------------------------------- */
-      const eventsGrid = document.getElementById('events-grid');
       const filterTabs = document.querySelectorAll('.filter-tab');
 
       function renderEvents(filter) {
+        if (!eventsGrid) return;
         const list = filter === 'All' ? EVENTS : EVENTS.filter((ev) => ev.cat === filter);
         eventsGrid.innerHTML = list.map((ev) => {
           const st = CAT_STYLES[ev.cat];
@@ -561,13 +873,14 @@
           filterTabs.forEach((t) => t.classList.remove('active'));
           tab.classList.add('active');
           renderEvents(tab.dataset.filter);
+          if (eventsGrid) eventsGrid.scrollTop = 0;
         });
       });
       renderEvents('All');
 
-      /* ----------------------------------------------------------------------
+      /* ======================================================================
          5. 2-STEP QR ENTRY PASS MODAL
-         ---------------------------------------------------------------------- */
+         ====================================================================== */
       const modal = document.getElementById('pass-modal');
       const modalClose = document.getElementById('modal-close');
       const modalSub = document.getElementById('modal-sub');
@@ -626,19 +939,17 @@
       });
 
       function buildQrSvg(text) {
-        if (typeof qrcode !== 'function') return '<small>QR unavailable</small>';
-        qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
-        const qr = qrcode(0, 'M'); // 0 = choose size automatically
+        if (typeof qrcode !== 'function') {
+          return '<small style="color:var(--color-text-muted)">QR library loading...</small>';
+        }
+        const qr = qrcode(0, 'M');
         qr.addData(text);
         qr.make();
-        return qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
-      }
-
-      // 10 random characters (no 0/O or 1/I), about 1,000 trillion combinations
-      function createPassId() {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        const bytes = crypto.getRandomValues(new Uint8Array(10));
-        return 'KH-' + Array.from(bytes, (b) => chars[b % 32]).join('');
+        let svg = qr.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+        // Replace default pure black/white with collegiate tokens
+        svg = svg.replace(/fill="white"|fill="#ffffff"/gi, 'fill="#F6F5F1"');
+        svg = svg.replace(/fill="black"|fill="#000000"/gi, 'fill="#1F2421"');
+        return svg;
       }
 
       passForm?.addEventListener('submit', (e) => {
@@ -654,7 +965,7 @@
 
         const evObj = EVENTS.find((item) => item.name === evName);
         const evCat = evObj ? evObj.cat : 'Event';
-        currentPassId = createPassId();
+        currentPassId = 'KH-' + Math.floor(1000 + Math.random() * 9000);
 
         document.getElementById('t-name').textContent = name;
         document.getElementById('t-roll').textContent = roll;

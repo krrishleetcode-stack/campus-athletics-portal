@@ -66,6 +66,18 @@
 
   <!-- ==================== 3D SCROLL-TO-WALK STAGE ==================== -->
   <div id="stage">
+    <div class="arena" aria-hidden="true">
+      <div class="arena-confetti"></div>
+      <div class="arena-title">KHELOTSAV</div>
+      <div class="floodlight floodlight-l"></div>
+      <div class="floodlight floodlight-r"></div>
+      <div class="stand stand-l"></div>
+      <div class="stand stand-r"></div>
+      <img class="athlete athlete-1" src="sprinter.png" alt="" onerror="this.remove()">
+      <img class="athlete athlete-2" src="batter.png" alt="" onerror="this.remove()">
+      <img class="athlete athlete-3" src="relay.png" alt="" onerror="this.remove()">
+      <img class="athlete athlete-4" src="footballer.png" alt="" onerror="this.remove()">
+    </div>
     <div class="horizon-haze" aria-hidden="true"></div>
 
     <div id="camera">
@@ -409,11 +421,11 @@
           <div class="form-grid">
             <div class="form-full">
               <label class="field-label" for="p-name">Full Name</label>
-              <input id="p-name" class="form-input" type="text" placeholder="e.g., Aman Raj" required />
+              <input id="p-name" class="form-input" type="text" placeholder="e.g., Arjun Verma" required />
             </div>
             <div>
               <label class="field-label" for="p-roll">Roll Number / College ID</label>
-              <input id="p-roll" class="form-input" type="text" placeholder="e.g., BTECH6007625 or BTECH/60076/25" required />
+              <input id="p-roll" class="form-input" type="text" placeholder="e.g., 2K24-CSE-042" required />
             </div>
             <div>
               <label class="field-label" for="p-batch">Batch</label>

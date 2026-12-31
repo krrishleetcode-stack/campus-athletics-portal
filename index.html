@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="KHELOTSAV — Annual College Sports Day featuring 2K24, 2K25, and 2K26 competing across 17 team, individual, and relay events." />
-  <title>KHELOTSAV — Annual Sports </title>
+  <meta name="description" content="KHELOTSAV — Annual College Sports Day Fest featuring 2K24, 2K25, and 2K26 competing across 17 team, individual, and relay events." />
+  <title>KHELOTSAV — Annual Sports Fest</title>
 
   <!-- Google Fonts: Anton (display), Syne (subheadings), Space Grotesk (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,6 +16,12 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="live-bg.css" />
+  <style>
+    /* Multi-event picker */
+    .event-picker { border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; max-height: 210px; overflow-y: auto; }
+    .event-picker legend { margin-bottom: 6px; }
+    .event-picker strong { grid-column: 1 / -1; }
+  </style>
 </head>
 
 <body>
@@ -161,7 +167,7 @@
               <h1 class="hero-title">KHELOTSAV</h1>
 
               <p class="hero-subtitle">
-                Three batches. Seventeen events. One annual college sports Day celebrating grit, teamwork, and campus pride.
+                Three batches. Seventeen events. One annual college sports fest celebrating grit, teamwork, and campus pride.
               </p>
 
               <div class="status-bar">
@@ -359,7 +365,7 @@
             </div>
 
             <footer class="station-footer">
-              <span>&copy; KHELOTSAV Annual Sports Day</span>
+              <span>&copy; KHELOTSAV Annual Sports Fest</span>
               <span>2K24 · 2K25 · 2K26</span>
             </footer>
             <div class="station-watermark" aria-hidden="true">KHELOTSAV</div>
@@ -423,11 +429,11 @@
           <div class="form-grid">
             <div class="form-full">
               <label class="field-label" for="p-name">Full Name</label>
-              <input id="p-name" maxlength="80" class="form-input" type="text" placeholder="e.g., Aman Raj" required />
+              <input id="p-name" maxlength="80" class="form-input" type="text" placeholder="e.g., Arjun Verma" required />
             </div>
             <div>
               <label class="field-label" for="p-roll">Roll Number / College ID</label>
-              <input id="p-roll" maxlength="30" class="form-input" type="text" placeholder="e.g., BTECH/BSC/BBA/IMSC/600XX/XX " required />
+              <input id="p-roll" maxlength="30" class="form-input" type="text" placeholder="e.g., 2K24-CSE-042" required />
             </div>
             <div>
               <label class="field-label" for="p-batch">Batch</label>
@@ -439,33 +445,29 @@
               </select>
             </div>
             <div class="form-full">
-              <label class="field-label" for="p-event">Event</label>
-              <select id="p-event" class="form-input" required>
-                <option value="">Select Event</option>
-                <optgroup label="Team Events">
-                  <option value="Football">Football</option>
-                  <option value="Cricket">Cricket</option>
-                  <option value="Volleyball">Volleyball</option>
-                  <option value="Table Tennis">Table Tennis</option>
-                  <option value="Chess">Chess</option>
-                  <option value="Basketball">Basketball</option>
-                </optgroup>
-                <optgroup label="Individual Events">
-                  <option value="100m">100m</option>
-                  <option value="200m">200m</option>
-                  <option value="400m">400m</option>
-                  <option value="800m">800m</option>
-                  <option value="1500m">1500m</option>
-                  <option value="Long Jump">Long Jump</option>
-                  <option value="Javelin">Javelin</option>
-                  <option value="Discus">Discus</option>
-                  <option value="Shot Put">Shot Put</option>
-                </optgroup>
-                <optgroup label="Relay Events">
-                  <option value="4x100m Relay">4x100m Relay</option>
-                  <option value="4x400m Relay">4x400m Relay</option>
-                </optgroup>
-              </select>
+              <fieldset id="p-event" class="event-picker">
+                <legend class="field-label">Events (tick one or more)</legend>
+                <strong>Team Events</strong>
+                <label><input type="checkbox" value="Football"> Football</label>
+                <label><input type="checkbox" value="Cricket"> Cricket</label>
+                <label><input type="checkbox" value="Volleyball"> Volleyball</label>
+                <label><input type="checkbox" value="Table Tennis"> Table Tennis</label>
+                <label><input type="checkbox" value="Chess"> Chess</label>
+                <label><input type="checkbox" value="Basketball"> Basketball</label>
+                <strong>Individual Events</strong>
+                <label><input type="checkbox" value="100m"> 100m</label>
+                <label><input type="checkbox" value="200m"> 200m</label>
+                <label><input type="checkbox" value="400m"> 400m</label>
+                <label><input type="checkbox" value="800m"> 800m</label>
+                <label><input type="checkbox" value="1500m"> 1500m</label>
+                <label><input type="checkbox" value="Long Jump"> Long Jump</label>
+                <label><input type="checkbox" value="Javelin"> Javelin</label>
+                <label><input type="checkbox" value="Discus"> Discus</label>
+                <label><input type="checkbox" value="Shot Put"> Shot Put</label>
+                <strong>Relay Events</strong>
+                <label><input type="checkbox" value="4x100m Relay"> 4x100m Relay</label>
+                <label><input type="checkbox" value="4x400m Relay"> 4x400m Relay</label>
+              </fieldset>
             </div>
           </div>
 
@@ -928,7 +930,8 @@
 
       function openModal(preselectEvent) {
         if (preselectEvent && pEvent) {
-          pEvent.value = preselectEvent;
+          const box = pEvent.querySelector(`input[value="${preselectEvent}"]`);
+          if (box) box.checked = true;
         }
         showStep(1);
         modal.classList.add('is-open');
@@ -972,14 +975,12 @@
         const name = document.getElementById('p-name').value.trim();
         const roll = document.getElementById('p-roll').value.trim();
         const batch = document.getElementById('p-batch').value;
-        const evName = pEvent.value;
+        const picked = [...pEvent.querySelectorAll('input:checked')].map((i) => i.value);
 
-        if (!name || !roll || !batch || !evName) {
+        if (!name || !roll || !batch || !picked.length) {
           return showError('Please complete all fields to generate your athlete pass.');
         }
 
-        const evObj = EVENTS.find((item) => item.name === evName);
-        const evCat = evObj ? evObj.cat : 'Event';
         currentPassId = 'KH-' + Array.from(crypto.getRandomValues(new Uint8Array(10)),
           (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
 
@@ -996,13 +997,14 @@
               'Content-Type': 'application/json',
               Prefer: 'return=minimal'
             },
-            body: JSON.stringify({
+            // one row per event; all are saved together or none
+            body: JSON.stringify(picked.map((event) => ({
               pass_id: currentPassId, name,
-              roll: roll.toUpperCase(), batch, event: evName
-            })
+              roll: roll.toUpperCase(), batch, event
+            })))
           });
           if (res.status === 409) {
-            return showError('This roll number is already registered for this event.');
+            return showError('You are already registered for one of these events. Untick it and try again.');
           }
           if (!res.ok) {
             console.error(await res.text());
@@ -1017,10 +1019,10 @@
         document.getElementById('t-name').textContent = name;
         document.getElementById('t-roll').textContent = roll;
         document.getElementById('t-batch').textContent = batch;
-        document.getElementById('t-event').textContent = `${evName} (${evCat})`;
+        document.getElementById('t-event').textContent = picked.join(', ');
         document.getElementById('t-id').textContent = currentPassId;
         document.getElementById('t-qr').innerHTML = buildQrSvg(
-          `KHELOTSAV PASS\nID: ${currentPassId}\nName: ${name}\nRoll: ${roll}\nBatch: ${batch}\nEvent: ${evName}`
+          `KHELOTSAV PASS\nID: ${currentPassId}\nName: ${name}\nRoll: ${roll}\nBatch: ${batch}\nEvents: ${picked.join(', ')}`
         );
 
         showStep(2);

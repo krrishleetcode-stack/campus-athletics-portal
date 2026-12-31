@@ -1742,3 +1742,35 @@
         box-shadow: none !important;
       }
     }
+  
+
+/* ===== Stadium backdrop ===== */
+.arena { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.arena > * { position: absolute; }
+.arena-title { top: 17%; left: 0; right: 0; text-align: center; font: clamp(64px, 13vw, 210px)/1 'Anton', sans-serif; color: rgba(27, 54, 93, 0.13); }
+.arena-confetti {
+  inset: 0 0 55%;
+  background:
+    radial-gradient(circle, rgba(184, 74, 45, .5) 3px, transparent 4px) 0 0 / 137px 111px,
+    radial-gradient(circle, rgba(27, 54, 93, .4) 3px, transparent 4px) 60px 40px / 173px 129px;
+}
+.floodlight {
+  top: 15%; width: 90px; height: 60px; transform: rotate(12deg);
+  background: radial-gradient(circle, #fff 5px, #c9c3b4 7px, transparent 8px) 0 0 / 18px 20px;
+  filter: drop-shadow(0 0 14px #fff);
+}
+.floodlight-l { left: 25%; }
+.floodlight-r { right: 25%; transform: rotate(-12deg); }
+.stand {
+  top: 32%; bottom: 28%; width: 46%;
+  background: repeating-linear-gradient(180deg, #f3efe5 0 14px, #d9d2c2 14px 19px);
+  opacity: .85;
+}
+.stand-l { left: 0; clip-path: polygon(0 0, 100% 62%, 100% 82%, 0 100%); }
+.stand-r { right: 0; clip-path: polygon(100% 0, 0 62%, 0 82%, 100% 100%); }
+.athlete { top: 18%; height: 22%; width: auto; }
+.athlete-1 { left: 9%; }
+.athlete-2 { left: 23%; }
+.athlete-3 { right: 22%; }
+.athlete-4 { right: 8%; }
+@media (max-width: 768px) { .athlete, .floodlight { display: none; } }

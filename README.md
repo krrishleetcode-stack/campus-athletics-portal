@@ -54,7 +54,7 @@ create policy "Anyone can register"
   on registrations for insert to anon with check (true);
 ```
 
-Then set `SUPABASE_URL` and `SUPABASE_KEY` in `khelo.html`. Use only the publishable key, never the secret key.
+Then set `SUPABASE_URL` and `SUPABASE_KEY` in `index.html`. Use only the publishable key, never the secret key.
 
 ## Deployment
 

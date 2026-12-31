@@ -1,51 +1,67 @@
 # KHELOTSAV – Annual Sports Fest 🏆
 
-A responsive website for KHELOTSAV, our annual college sports fest, where batches 2K24, 2K25, and 2K26 compete across 17 events.
+A website for KHELOTSAV, our annual college sports fest, where batches 2K24, 2K25, and 2K26 compete across 17 events. Scrolling walks you down a 3D athletics track.
 
 ## Features
 
-- Event list with filters for Team, Individual and Relay events
-- Athlete entry pass form that creates a printable pass with a pass ID
-- Scannable QR code containing the pass ID, name, roll number, batch and event
-- Batch leaderboard for medals and points
-- Schedule section (dates yet to be announced)
-- Animated live background
-- Mobile-friendly navigation
-- Reduced-motion support for the background animation
-
-## Events
-
-| Category | Events |
-|---|---|
-| Team | Football, Cricket, Volleyball, Table Tennis, Chess, Basketball |
-| Individual | 100m, 200m, 400m, 800m, 1500m, Long Jump, Javelin, Discus, Shot Put |
-| Relay | 4x100m Relay, 4x400m Relay |
+- 3D scroll-to-walk experience with a stadium backdrop
+- Sections for Overview, Events, Schedule, Standings and Passes
+- Online registration saved to a Supabase database
+- Entry pass with a random pass ID and a scannable QR code
+- One registration per roll number for each event
 
 ## Built With
 
-- HTML, CSS and vanilla JavaScript
-- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 (loaded from cdnjs)
-- Google Fonts: Anton, Syne, Space Grotesk
+- HTML, CSS, and vanilla JavaScript
+- Supabase (database)
+- qrcode-generator 1.4.4 (from cdnjs)
+- Google Fonts
+- Netlify (hosting)
 
 ## Project Structure
 
 ```
 ├── index.html   # Page content and JavaScript
-├── style.css                           # Styling and animations
+├── style.css    # Styling
 └── README.md
 ```
 
-## How to Run
+## Run Locally
 
-1. Clone or download this repository.
-2. Keep the HTML and CSS files in the same folder.
-3. Open `khelotsav_annual_sports_fest.html` in a browser.
+1. Clone this repository.
+2. Open `index.html` in a browser.
 
-No installation or build step is needed. An internet connection is required to load the QR library and fonts.
+An internet connection is needed for fonts, QR codes, and registration.
+
+## Database Setup
+
+Run this in the Supabase SQL Editor:
+
+```sql
+create table registrations (
+  pass_id    text primary key,
+  name       text not null check (char_length(name) <= 80),
+  roll       text not null check (char_length(roll) <= 30),
+  batch      text not null check (batch in ('2K24','2K25','2K26')),
+  event      text not null check (char_length(event) <= 40),
+  created_at timestamptz not null default now(),
+  unique (roll, event)
+);
+
+alter table registrations enable row level security;
+grant insert on registrations to anon;
+create policy "Anyone can register"
+  on registrations for insert to anon with check (true);
+```
+
+Then set `SUPABASE_URL` and `SUPABASE_KEY` in `index.html`. Use only the publishable key, never the secret key.
+
+## Deployment
+
+Connect the repository to Netlify, leave the build command empty, and set the publish directory to `.`.
 
 ## Current Limitations
 
-- This is a front-end-only project, so registrations are not saved.
-- The QR code holds the pass details, but passes cannot be verified as genuine.
-- Pass IDs are long random codes, so repeats are extremely unlikely, but they are not checked against a database.
-- Leaderboard scores are updated by editing the HTML.
+- Roll numbers are not checked against college records.
+- There is no organiser page to verify passes at the gate.
+- Athlete illustrations need `sprinter.png`, `batter.png`, `relay.png` and `footballer.png` beside `index.html`.

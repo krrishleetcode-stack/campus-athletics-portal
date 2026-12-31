@@ -1,0 +1,19 @@
+/* Stadium Spotlight & Speed Streaks. Remove this file and live-bg.js to undo. */
+#lbg-root { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; overflow: hidden; background: linear-gradient(180deg, #060913, #0b1120); }
+#lbg-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lbg-beam { position: absolute; top: -10vh; width: 60vw; height: 125vh; transform-origin: 50% 0; opacity: .18; filter: blur(28px); clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%); }
+.lbg-left { left: -30vw; background: linear-gradient(#38bdf8, transparent 90%); animation: lbg-left 11s ease-in-out infinite alternate; }
+.lbg-right { right: -30vw; background: linear-gradient(#f59e0b, transparent 90%); animation: lbg-right 13s ease-in-out infinite alternate; }
+@keyframes lbg-left { from { transform: rotate(-12deg); } to { transform: rotate(-42deg); } }
+@keyframes lbg-right { from { transform: rotate(12deg); } to { transform: rotate(42deg); } }
+
+/* Let the background show through the page's light layers */
+html { background: #060913; }
+body { background: transparent; }
+#stage { background: transparent; }
+#stage .arena, #stage .horizon-haze { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lbg-left { animation: none; transform: rotate(-28deg); }
+  .lbg-right { animation: none; transform: rotate(28deg); }
+}

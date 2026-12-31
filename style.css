@@ -1787,3 +1787,8 @@
 .floodlight::before { right: 320px; }
 .floodlight::after { left: 320px; }
 .bunting-row .pennant { border-left-width: 8px; border-right-width: 8px; border-top-width: 16px; }
+
+/* Multi-event picker */
+.event-picker { border: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; max-height: 210px; overflow-y: auto; }
+.event-picker legend { margin-bottom: 6px; }
+.event-picker strong { grid-column: 1 / -1; }
